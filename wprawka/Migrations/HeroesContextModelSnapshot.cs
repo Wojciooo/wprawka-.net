@@ -31,6 +31,31 @@ namespace wprawka.Migrations
                     b.ToTable("HeroMovie");
                 });
 
+            modelBuilder.Entity("wprawka.Models.Equipment", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("HeroId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Type")
+                        .HasMaxLength(50)
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("HeroId");
+
+                    b.ToTable("Equipment");
+                });
+
             modelBuilder.Entity("wprawka.Models.Hero", b =>
                 {
                     b.Property<int>("Id")
@@ -107,6 +132,17 @@ namespace wprawka.Migrations
                         .IsRequired();
                 });
 
+            modelBuilder.Entity("wprawka.Models.Equipment", b =>
+                {
+                    b.HasOne("wprawka.Models.Hero", "Hero")
+                        .WithMany("Equipment")
+                        .HasForeignKey("HeroId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Hero");
+                });
+
             modelBuilder.Entity("wprawka.Models.Hero", b =>
                 {
                     b.HasOne("wprawka.Models.Team", "Team")
@@ -116,6 +152,11 @@ namespace wprawka.Migrations
                         .IsRequired();
 
                     b.Navigation("Team");
+                });
+
+            modelBuilder.Entity("wprawka.Models.Hero", b =>
+                {
+                    b.Navigation("Equipment");
                 });
 
             modelBuilder.Entity("wprawka.Models.Team", b =>

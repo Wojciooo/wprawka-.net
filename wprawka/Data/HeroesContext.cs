@@ -9,6 +9,7 @@ public class HeroesContext : DbContext
     public DbSet<Hero> Heroes { get; set; }
     public DbSet<Team> Team { get; set; }
     public DbSet<Movie> Movie { get; set; }
+    public DbSet<Equipment> Equipment { get; set; }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {

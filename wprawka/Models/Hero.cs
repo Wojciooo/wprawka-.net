@@ -13,5 +13,6 @@ public class Hero
     public Team Team { get; set; } = null!;
 
     public ICollection<Movie> Movies { get; set; } = new List<Movie>();
+    public ICollection<Equipment> Equipment { get; set; } = new List<Equipment>();
 
 }
